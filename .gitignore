@@ -1,0 +1,9 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Data files
+creditcard.csv
+
+# VS Code
+.vscode/

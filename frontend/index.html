@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fraud Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="page">
+        <aside class="brand">
+            <div>
+                <div class="brand-title">Credit Card Fraud Detection</div>
+            </div>
+        </aside>
+
+        <main class="layout">
+            <section class="panel form-panel">
+                <header class="panel-header">
+                    <div>
+                        <p class="eyebrow">Transaction input</p>
+                        <h1>Score a transaction</h1>
+                        <p class="muted">Provide scaled amount, time, and V1–V28 features.</p>
+                    </div>
+                    <button type="button" id="autoFillBtn" class="ghost">Auto-fill sample</button>
+                </header>
+
+                <form id="predictionForm" class="form">
+                    <div class="grid two">
+                        <label class="field">
+                            <span>Scaled Amount</span>
+                            <input type="number" step="any" id="Scaled_Amount" name="Scaled_Amount" required placeholder="0.0" />
+                        </label>
+                        <label class="field">
+                            <span>Scaled Time</span>
+                            <input type="number" step="any" id="Scaled_Time" name="Scaled_Time" required placeholder="0.0" />
+                        </label>
+                    </div>
+
+                    <div class="grid" id="pcaInputsContainer"></div>
+
+                    <button type="submit" class="primary" id="predictBtn">
+                        <span class="btn-text">Predict</span>
+                        <span class="spinner hidden" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="panel result-panel">
+                <div class="panel-header spaced">
+                    <div>
+                        <p class="eyebrow">Result</p>
+                        <h2 id="resultTitle">Awaiting input</h2>
+                        <p class="muted" id="resultSub">Run a prediction to see outcome.</p>
+                    </div>
+                    <div class="badge" id="resultBadge">—</div>
+                </div>
+
+                <div class="score">
+                    <p class="muted">Fraud probability</p>
+                    <div class="score-value" id="scoreValue">0.00%</div>
+                </div>
+
+                <div class="log">
+                    <div class="log-header">
+                        <p class="muted">Recent activity</p>
+                        <button type="button" id="clearLog" class="ghost">Clear</button>
+                    </div>
+                    <div class="log-body" id="logBody"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
